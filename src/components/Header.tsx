@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 
 const navLinks = [
   { href: "#about", label: "ABOUT" },
+  { href: "#experience", label: "EXPERIENCE" },
   { href: "#projects", label: "PROJECTS" },
   { href: "#contact", label: "CONTACT" },
 ];
@@ -13,31 +14,25 @@ const Header = () => {
     const [activeSection, setActiveSection] = useState('about');
 
     useEffect(() => {
-        const handleScroll = () => {
-            let currentSection = 'projects';
+        const sections = navLinks
+            .map((link) => document.querySelector<HTMLElement>(link.href))
+            .filter((el): el is HTMLElement => el !== null);
 
-            const atBottom = (window.innerHeight + window.scrollY) >= document.body.offsetHeight - 10;
-
-            if (atBottom) {
-              setActiveSection('contact');
-              return;
-            }
-
-            navLinks.forEach(link => {
-                const section = document.querySelector(link.href);
-                if (section) {
-                    const sectionTop = section.getBoundingClientRect().top;
-                    if (sectionTop >= 0 && sectionTop < window.innerHeight / 2) {
-                        currentSection = link.label.toLowerCase();
+        // Highlight the section crossing the vertical middle band of the viewport.
+        // IntersectionObserver runs off the main thread, unlike a scroll listener.
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setActiveSection(entry.target.id);
                     }
-                }
-            });
-            setActiveSection(currentSection);
-        };
-        window.addEventListener("scroll", handleScroll);
-        return () => {
-            window.removeEventListener("scroll", handleScroll);
-        };
+                });
+            },
+            { rootMargin: "-40% 0px -55% 0px" }
+        );
+
+        sections.forEach((section) => observer.observe(section));
+        return () => observer.disconnect();
     }, []);
 
     return (

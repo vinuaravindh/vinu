@@ -1,5 +1,15 @@
 import ProjectCard from "@/components/ProjectCard";
-import { url } from "inspector";
+import ExperienceCard from "@/components/ExperienceCard";
+
+const experienceData = [
+  {
+    date: "2025 DEC - 2026 JUN",
+    title: "SEO Intern / AI Solutions Developer • Azadea",
+    description:
+      "Built a full-stack AI platform using Antigravity and DataForSEO APIs to automate bilingual marketing workflows, including metadata optimization, blog and caption generation, and product descriptions, cutting manual execution time from days to minutes. I also optimized organic search visibility for brands like Decathlon, Kiko Milano, and Punt Roma through technical audits, keyword research, and SEO/GEO strategies, and built Python scripts to automate GSC/GA4 data extraction for search performance and competitor analysis.",
+    tags: ["Python", "Antigravity", "DataForSEO API", "SEO", "GEO", "GSC", "GA4", "Semrush", "Screaming Frog", "Yext"],
+  },
+];
 
 const projectsData = [
   {
@@ -12,7 +22,7 @@ const projectsData = [
   {
     date: "2024 SEPT - DEC",
     title: "Full stack Developer • Distributed Social Network",
-    description: "I developed a full-stack decentralized social network using Django, handling the back end API, front-end interface, and deployment. The project&apos;s core challenge was enabling distributed communication for features like posting and following across multiple nodes.",
+    description: "I developed a full-stack decentralized social network using Django, handling the back end API, front-end interface, and deployment. The project's core challenge was enabling distributed communication for features like posting and following across multiple nodes.",
     tags: ["Django", "RestfulAPIs", "PostgreSQL", "JavaScript", "JSON", "Heroku"],
     url: "https://github.com/vinuaravindh/social-distribution",
   },  
@@ -54,19 +64,22 @@ export default function Home() {
             </p>
           </section>
 
+          <section id="experience" className="mb-16 md:mb-24">
+            <h3 className="text-lg font-bold uppercase text-white tracking-widest mb-8">EXPERIENCE</h3>
+
+            <div>
+              {experienceData.map((experience) => (
+                <ExperienceCard key={experience.title} {...experience} />
+              ))}
+            </div>
+          </section>
+
           <section id="projects">
             <h3 className="text-lg font-bold uppercase text-white tracking-widest mb-8">PROJECTS</h3>
 
             <div>
-              {projectsData.map((project, index) => (
-                <ProjectCard
-                    key={index}
-                    date={project.date}
-                    title={project.title}
-                    description={project.description}
-                    tags={project.tags}
-                    url={project.url}
-                />
+              {projectsData.map((project) => (
+                <ProjectCard key={project.title} {...project} />
               ))}
             </div>
           </section>
