@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const navLinks = [
   { href: "#about", label: "ABOUT" },
@@ -12,11 +12,21 @@ const navLinks = [
 const Header = () => {
 
     const [activeSection, setActiveSection] = useState('about');
+    const observedSection = useRef('about');
 
     useEffect(() => {
         const sections = navLinks
             .map((link) => document.querySelector<HTMLElement>(link.href))
             .filter((el): el is HTMLElement => el !== null);
+
+        // At the bottom of the page the last section (contact) can never scroll
+        // high enough to cross the detection band, so force it to be active there.
+        const isAtBottom = () =>
+            window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 2;
+
+        const resolveActive = () =>
+            setActiveSection(isAtBottom() ? "contact" : observedSection.current);
 
         // Highlight the section crossing the vertical middle band of the viewport.
         // IntersectionObserver runs off the main thread, unlike a scroll listener.
@@ -24,15 +34,34 @@ const Header = () => {
             (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        setActiveSection(entry.target.id);
+                        observedSection.current = entry.target.id;
                     }
                 });
+                resolveActive();
             },
             { rootMargin: "-40% 0px -55% 0px" }
         );
 
         sections.forEach((section) => observer.observe(section));
-        return () => observer.disconnect();
+
+        // Cheap rAF-throttled scroll listener purely for the bottom-of-page case.
+        let ticking = false;
+        const onScroll = () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                ticking = false;
+                resolveActive();
+            });
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+
+        return () => {
+            observer.disconnect();
+            window.removeEventListener("scroll", onScroll);
+            window.removeEventListener("resize", onScroll);
+        };
     }, []);
 
     return (

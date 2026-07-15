@@ -1,5 +1,8 @@
 import ProjectCard from "@/components/ProjectCard";
 import ExperienceCard from "@/components/ExperienceCard";
+import agStudiosThumb from "@/images/ag-studios.png";
+import pawsomeStaycationThumb from "@/images/pawsomestaycation.png";
+import workflowThumb from "@/images/seo-workflow.png";
 
 const experienceData = [
   {
@@ -13,11 +16,28 @@ const experienceData = [
 
 const projectsData = [
   {
-    date: "2025 SEPT - PRESENT",
-    title: "WordPress Developer • AG Studios",
-    description: "Developing an art portfolio & web store on WordPress, optimized for performance and SEO. Designed on Figma and translated core features into functional code, engineering non-native UI features with JavaScript.",
-    tags: ["WordPress", "Elementor", "Figma", "JavaScript", "CSS", "SEO"],
+    date: "2025 DEC - 2026 JUN",
+    title: "Full-Stack Developer • SEO Workflow",
+    description: "Built a scalable internal marketing workspace automating high-volume SEO workflows and cross-channel content generation for global brands. Architected a decoupled Next.js frontend for dynamic data visualization and file mapping, connected to a FastAPI backend using Celery and Redis to safely orchestrate long-running AI generation and bulk web-scraping tasks on Google Cloud Run.",
+    tags: ["Next.js", "Python", "FastAPI", "Redis", "Supabase", "Docker", "GCR", "Vercel"],
+    image: workflowThumb,
+    url: "https://seo-workflow-app-a2fn.vercel.app/",
+  },
+  {
+    date: "2026 JUN - PRESENT",
+    title: "Web Developer • AG Studios",
+    description: "Building an art portfolio & web store with Next.js and TypeScript, using Sanity CMS for drag-and-drop content editing and Stripe for checkout. Designed in Figma and implemented a custom horizontal scroll-snap gallery with Tailwind CSS.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Sanity", "Stripe", "Figma"],
     url: "https://youtu.be/2WNYmHx20J8",
+    image: agStudiosThumb,
+  },
+  {
+    date: "2024 SEPT - 2025 JAN",
+    title: "Web Developer / Digital Outreach • PawsomeStaycation",
+    description: "Launched a portfolio site, driving at least 50% increase in customer inquiries through a combination of website promotion and digital marketing efforts, such as branding and social media profile renewal.",
+    tags: ["HTML", "CSS", "JavaScript", "Figma", "Canva"],
+    url: "https://www.pawsomestaycation.site/",
+    image: pawsomeStaycationThumb,
   },
   {
     date: "2024 SEPT - DEC",
@@ -25,14 +45,7 @@ const projectsData = [
     description: "I developed a full-stack decentralized social network using Django, handling the back end API, front-end interface, and deployment. The project's core challenge was enabling distributed communication for features like posting and following across multiple nodes.",
     tags: ["Django", "RestfulAPIs", "PostgreSQL", "JavaScript", "JSON", "Heroku"],
     url: "https://github.com/vinuaravindh/social-distribution",
-  },  
-  {
-    date: "2024 SEPT - 2025 JAN",
-    title: "Web Developer / Digital Outreach • PawsomeStaycation",
-    description: "Launched a portfolio site, driving at least 50% increase in customer inquiries through a combination of website promotion and digital marketing efforts, such as branding and social media profile renewal.",
-    tags: ["HTML", "CSS", "JavaScript", "Figma", "Canva"],
-    url: "https://www.pawsomestaycation.site/",
-  },
+  }, 
   {
     date: "2024 JUNE - 2025 JAN",
     title: "Digital Marketing & Branding • Positive Supports for Parents",
